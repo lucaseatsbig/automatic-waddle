@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>lucaseatsbig: palette and font options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Anton&family=Work+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root { --head: 'Archivo', sans-serif; --body: 'Archivo', sans-serif; --headWeight: 800; --headCase: none; --headTrack: -0.03em; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e9e6; font-family: 'IBM Plex Sans', sans-serif; color: #111; }
+  .top { position: sticky; top: 0; z-index: 10; background: #111; color: #fff; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .top strong { margin-right: 8px; font-weight: 600; }
+  .top button { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 8px; border: 1px solid #555; background: transparent; color: #fff; cursor: pointer; }
+  .top button.on { background: #fff; color: #111; border-color: #fff; }
+  .fontnote { width: 100%; font-size: 13px; color: #bbb; margin: 2px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 24px; padding: 24px; max-width: 1800px; margin: 0 auto; }
+  .opt-label { font-size: 13px; margin: 0 0 8px; color: #333; }
+  .opt-label b { font-size: 16px; color: #111; }
+  .swatches { display: flex; gap: 6px; margin: 0 0 10px; flex-wrap: wrap; }
+  .sw { font-size: 11px; display: flex; align-items: center; gap: 5px; background: #fff; padding: 3px 8px 3px 3px; border-radius: 6px; }
+  .sw i { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0,0,0,.15); display: inline-block; }
+
+  /* ---------- the mock site (all colours come from per-palette vars) ---------- */
+  .site { background: var(--bg); color: var(--ink); font-family: var(--body); border-radius: 10px; overflow: hidden; border: 1px solid rgba(0,0,0,.08); }
+  .mast { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+  .logo { font-family: var(--head); font-weight: var(--headWeight); text-transform: var(--headCase); letter-spacing: var(--headTrack); font-size: 22px; }
+  .logo span { background: var(--fill); color: var(--onFill); padding: 0 4px; margin-left: 1px; }
+  .nav { display: flex; gap: 18px; font-size: 14px; }
+  .nav a { color: var(--muted); text-decoration: none; }
+  .nav a.on { color: var(--ink); font-weight: 600; }
+  .hero { padding: 30px 22px 22px; }
+  .hero h1 { font-family: var(--head); font-weight: var(--headWeight); text-transform: var(--headCase); letter-spacing: var(--headTrack); font-size: 40px; line-height: var(--headLH, 1.02); margin: 0 0 18px; }
+  .hero h1 { position: relative; z-index: 0; }
+  .hero h1 mark { position: relative; z-index: -1; background: var(--fill); color: var(--onFill); padding: 0 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .hero .row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .cta { background: var(--btn); color: var(--onBtn); padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; }
+  .hero .link { color: var(--link); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .sec { padding: 6px 22px 24px; }
+  .sec h2 { font-family: var(--head); font-weight: var(--headWeight); text-transform: var(--headCase); letter-spacing: var(--headTrack); font-size: 22px; margin: 0 0 12px; }
+  .cards { display: grid; gap: 10px; }
+  .card { display: grid; grid-template-columns: 96px 1fr auto; gap: 14px; align-items: start; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .ph { width: 96px; height: 96px; border-radius: 7px; background: linear-gradient(135deg, #6b4a2f, #c7834a 45%, #e9c48d 70%, #8e5a35); position: relative; overflow: hidden; }
+  .ph::after { content: 'your photo'; position: absolute; bottom: 5px; left: 6px; font: 500 9px 'IBM Plex Sans', sans-serif; color: rgba(255,255,255,.8); }
+  .ph.b { background: linear-gradient(160deg, #2f3b20, #7d8d3c 40%, #d8c27a 65%, #5b3a22); }
+  .name { font-family: var(--head); font-weight: var(--headWeight); text-transform: var(--headCase); letter-spacing: var(--headTrack); font-size: 19px; line-height: 1.1; }
+  .meta { font-size: 13px; color: var(--muted); margin: 4px 0 6px; }
+  .meta b { color: var(--ink); }
+  .quote { font-size: 13.5px; line-height: 1.4; margin: 0 0 8px; }
+  .chips { display: flex; gap: 5px; }
+  .chip { font-size: 11.5px; padding: 2px 8px; border-radius: 5px; background: var(--chip); color: var(--ink); }
+  .score { font-family: var(--head); font-weight: 700; font-variant-numeric: tabular-nums; font-size: 24px; line-height: 1; text-transform: none; letter-spacing: -0.02em; padding: 4px 7px; border-radius: 6px; }
+  .score small { font-size: 11px; font-weight: 500; opacity: .65; }
+  .score.top { background: var(--fill); color: var(--onFill); }
+  .score.mid { color: var(--ink); }
+  .foot { padding: 14px 22px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); display: flex; justify-content: space-between; }
+  .foot a { color: var(--link); }
+  .why { font-size: 13px; line-height: 1.5; color: #333; margin: 10px 2px 0; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <strong>Font:</strong>
+    <button data-font="0" class="on">Archivo</button>
+    <button data-font="1">Space Grotesk + IBM Plex Sans</button>
+    <button data-font="2">Anton + Work Sans</button>
+    <button data-font="3">Schibsted Grotesk</button>
+    <p class="fontnote" id="fontnote"></p>
+  </div>
+  <div class="grid" id="grid"></div>
+
+<script>
+const fonts = [
+  { head: "'Archivo', sans-serif", body: "'Archivo', sans-serif", w: 800, c: 'none', t: '-0.03em',
+    note: 'Archivo: one sturdy grotesk family for everything. Heavy headlines, clean body. Confident and neutral; the safest pick.' },
+  { head: "'Space Grotesk', sans-serif", body: "'IBM Plex Sans', sans-serif", w: 700, c: 'none', t: '-0.03em',
+    note: 'Space Grotesk + IBM Plex Sans: slightly quirky, technical headlines with an engineered body face. Modern, a bit nerdy, good with numbers.' },
+  { head: "'Anton', sans-serif", body: "'Work Sans', sans-serif", w: 400, c: 'uppercase', t: '0.005em', lh: 1.12,
+    note: 'Anton + Work Sans: tall condensed all-caps headlines, like a menu board or sports poster. The loudest and most masculine; best with a strong accent.' },
+  { head: "'Schibsted Grotesk', sans-serif", body: "'Schibsted Grotesk', sans-serif", w: 800, c: 'none', t: '-0.03em',
+    note: 'Schibsted Grotesk: a newspaper-made grotesk. Reads like a proper publication, crisp at small sizes. The most "food critic".' },
+];
+
+// fill = the pop colour used as a background (score pill, highlight). onFill = text on it.
+// link = text-coloured accent (always passes 4.5:1 on bg). btn = main button.
+const palettes = [
+  { name: 'A · Ink, Mustard & Cobalt', vars: { bg:'#FAFAF7', card:'#FFFFFF', ink:'#111111', muted:'#6B6B6B', line:'#E4E4DF', chip:'#F0F0EB', fill:'#FFC72C', onFill:'#111111', link:'#1D4ED8', btn:'#111111', onBtn:'#FFFFFF' },
+    sw: [['#FAFAF7','base'],['#111111','ink'],['#FFC72C','mustard'],['#1D4ED8','cobalt']],
+    why: 'Your yellow-and-blue idea, done properly. Blue and yellow sit roughly opposite on the colour wheel, so they pop against each other. Yellow is only ever a fill (yellow text on white is unreadable); blue is only for links. Black does the heavy lifting. Cool blue also sets off warm food photos instead of competing with them.' },
+  { name: 'B · Mono + Cobalt', vars: { bg:'#FFFFFF', card:'#FFFFFF', ink:'#0A0A0A', muted:'#6B6B6B', line:'#E6E6E6', chip:'#F2F2F2', fill:'#1F3BFF', onFill:'#FFFFFF', link:'#1F3BFF', btn:'#1F3BFF', onBtn:'#FFFFFF' },
+    sw: [['#FFFFFF','white'],['#0A0A0A','black'],['#F2F2F2','grey'],['#1F3BFF','cobalt']],
+    why: 'The cleanest option: pure black and white with a single electric blue. Very Swiss and gallery-like. Photos get all the colour, so they look their best. Least "fun" of the five, but impossible to mistake for AI cream-and-clay.' },
+  { name: 'C · Ketchup & Mustard', vars: { bg:'#FFFFFF', card:'#FFFFFF', ink:'#141414', muted:'#6B6B6B', line:'#E6E6E6', chip:'#F3F3F0', fill:'#FFC72C', onFill:'#141414', link:'#D7261E', btn:'#D7261E', onBtn:'#FFFFFF' },
+    sw: [['#FFFFFF','white'],['#141414','black'],['#D7261E','ketchup'],['#FFC72C','mustard']],
+    why: 'Diner and condiment colours: the most food-specific and the most playful. Red and yellow are classic appetite colours. It\'s loud, so red should stay on the button and links only. Risk: it can look like fast food if overused.' },
+  { name: 'D · Navy & Signal Yellow', vars: { bg:'#F5F5F2', card:'#FFFFFF', ink:'#0B1B33', muted:'#5E6878', line:'#E1E2DE', chip:'#ECEDEA', fill:'#FFD23F', onFill:'#0B1B33', link:'#0B1B33', btn:'#0B1B33', onBtn:'#FFFFFF' },
+    sw: [['#F5F5F2','base'],['#0B1B33','navy'],['#FFD23F','yellow'],['#5E6878','slate']],
+    why: 'Navy replaces black, which feels slightly richer and more "established", like a sports team or menswear brand. Only two colours, so it\'s very simple to keep consistent. The yellow is the single pop.' },
+  { name: 'E · Black, Forest & Lime', vars: { bg:'#F4F4EF', card:'#FFFFFF', ink:'#101010', muted:'#62655E', line:'#E0E1DA', chip:'#EBECE5', fill:'#C6F432', onFill:'#101010', link:'#14452F', btn:'#14452F', onBtn:'#FFFFFF' },
+    sw: [['#F4F4EF','base'],['#101010','black'],['#14452F','forest'],['#C6F432','lime']],
+    why: 'The most "different": a near-neon lime as the pop, grounded by deep green. Feels current and streetwear-ish. Lime can look a bit tech or crypto if overused, so keep it to scores and the highlight.' },
+];
+
+const grid = document.getElementById('grid');
+grid.innerHTML = palettes.map(p => `
+  <section>
+    <p class="opt-label"><b>${p.name}</b></p>
+    <div class="swatches">${p.sw.map(([c,l]) => `<span class="sw"><i style="background:${c}"></i>${l} ${c}</span>`).join('')}</div>
+    <div class="site" style="${Object.entries(p.vars).map(([k,v]) => `--${k}:${v}`).join(';')}">
+      <div class="mast"><div class="logo">lucaseats<span>big</span></div>
+        <div class="nav"><a class="on">Home</a><a>All places</a><a>About</a></div></div>
+      <div class="hero">
+        <h1>Hi, I'm Lucas. This is <mark>everywhere I've eaten</mark> and my honest thoughts.</h1>
+        <div class="row"><a class="cta">Find a restaurant</a><a class="link">Instagram @lucaseatsbig</a></div>
+      </div>
+      <div class="sec">
+        <h2>Places I've been to lately</h2>
+        <div class="cards">
+          <div class="card"><div class="ph"></div>
+            <div><div class="name">Sixpenny</div><div class="meta">Modern Australian · Stanmore · <b>$$$$$</b></div>
+              <p class="quote">My visit to Sixpenny was incredible. It was a degustation experience paced over 4 hours…</p>
+              <div class="chips"><span class="chip">date spot</span><span class="chip">fine dining</span></div></div>
+            <div class="score top">9.5<small>/10</small></div></div>
+          <div class="card"><div class="ph b"></div>
+            <div><div class="name">Hubert</div><div class="meta">French · Sydney CBD · <b>$$$$</b></div>
+              <p class="quote">Second time visiting Hubert for me. This time reminded me how nice it is to have live jazz…</p>
+              <div class="chips"><span class="chip">date spot</span><span class="chip">upscale</span></div></div>
+            <div class="score mid">8.5<small>/10</small></div></div>
+        </div>
+      </div>
+      <div class="foot"><span>Sydney · 200 places</span><a>Got a place I should try?</a></div>
+    </div>
+    <p class="why">${p.why}</p>
+  </section>`).join('');
+
+function setFont(i) {
+  const f = fonts[i], r = document.documentElement.style;
+  r.setProperty('--head', f.head); r.setProperty('--body', f.body);
+  r.setProperty('--headWeight', f.w); r.setProperty('--headCase', f.c); r.setProperty('--headTrack', f.t); r.setProperty('--headLH', f.lh || 1.02);
+  document.getElementById('fontnote').textContent = f.note;
+  document.querySelectorAll('[data-font]').forEach(b => b.classList.toggle('on', +b.dataset.font === i));
+}
+document.querySelectorAll('[data-font]').forEach(b => b.onclick = () => setFont(+b.dataset.font));
+setFont(0);
+</script>
+</body>
+</html>
