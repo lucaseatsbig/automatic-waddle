@@ -8,7 +8,7 @@ interface Props {
   photosBase: string;
   hideOnDesktop?: boolean;
   /**
-   * Force the narrow "mobile" layout (88px thumb, inline rating, tags below)
+   * Force the narrow "mobile" layout (108px thumb, inline rating, tags below)
    * at every viewport. Use when the card sits in a multi-column grid where
    * the wide 5-column layout would be cramped — e.g. the home page 2-col grid.
    */
@@ -41,7 +41,7 @@ const ago = r.visited ? timeAgo(r.latest_visit_date) : null;
 // excerpt of the latest review's commentary so existing places aren't blank.
 // Only the manual one-liner gets quote marks (a deliberate verdict); the
 // commentary fallback reads as a plain italic excerpt.
-function excerpt(s: string | null, max = 90): string {
+function excerpt(s: string | null, max = 200): string {
   if (!s) return '';
   const t = s.trim();
   if (t.length <= max) return t;
@@ -141,7 +141,7 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
      block further down. */
   .card {
     display: grid;
-    grid-template-columns: 88px 1fr;
+    grid-template-columns: 108px 1fr;
     align-items: center;
     gap: 0.75rem;
     padding: 0.625rem;
@@ -167,8 +167,8 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
 
   .thumb {
     position: relative;
-    width: 88px;
-    height: 88px;
+    width: 108px;
+    height: 108px;
     border-radius: 10px;
     overflow: hidden;
     background: var(--paper);
@@ -203,12 +203,11 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
   }
 
   /* .lead is the positioning anchor for the absolute-positioned rating-slot.
-     Reserving padding-right keeps name/meta/chips from running underneath
-     the rating overlay on the right. */
+     Only the title row reserves room for the rating (see .title-row), so the
+     meta line, blurb and tags below it can use the card's full width. */
   .lead {
     min-width: 0;
     position: relative;
-    padding-right: 4.25rem;
     /* Stretch to the full card height (cards in a row are equalised by the
        grid) and stack as a column so the tags can be pinned to the bottom —
        otherwise a taller name/commentary leaves the tags floating at an
@@ -222,8 +221,9 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
     display: flex;
     align-items: baseline;
     gap: 0.5rem;
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.25rem;
     min-width: 0;
+    padding-right: 4.25rem;
   }
   .name {
     font-family: var(--serif);
@@ -301,7 +301,7 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.25rem;
   }
   .meta-item + .meta-item::before {
     content: '·';
@@ -317,7 +317,7 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
     font-family: var(--serif);
     color: var(--ink);
     font-size: 0.8125rem;
-    margin: 0.3rem 0 0;
+    margin: 0.125rem 0 0;
     line-height: 1.4;
     opacity: 0.75;
     /* Clamp to two lines so a longer commentary excerpt can't blow out the
@@ -346,7 +346,7 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
        height regardless of name/commentary length. padding-top keeps a gap
        above them when the card has no spare vertical space. */
     margin-top: auto;
-    padding-top: 0.5rem;
+    padding-top: 0.375rem;
   }
   .tags-col {
     display: none;
@@ -395,27 +395,31 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
      2-col grid + restaurant detail "Similar"). Inherits mobile-style sizing
      from the base .card rules; the desktop bump below adds bigger thumb/type. */
   .card.compact {
-    grid-template-columns: 88px 1fr;
+    grid-template-columns: 108px 1fr;
     gap: 0.75rem;
     padding: 0.625rem;
     border-radius: 12px;
   }
-  .card.compact .thumb { width: 88px; height: 88px; border-radius: 10px; }
+  .card.compact .thumb { width: 108px; height: 108px; border-radius: 10px; }
   .card.compact .tags-col,
   .card.compact .when,
   .card.compact .rating-col { display: none; }
   .card.compact .rating-slot { display: inline-flex; align-items: baseline; }
   .card.compact .mobile-tags { display: flex; }
+  /* Compact wishlist cards show just the WISHLIST pill: the dashed card and
+     the pill already say "not rated yet", and dropping the "–/10" keeps the
+     marker one line tall so the note below can use the full width. */
+  .card.compact .wishlist-rating { display: none; }
 
   /* === Desktop bump (≥720px) ===
      Bigger thumbs and type for both layouts:
      - Non-compact: switches to 5-col wide grid + reveals tags-col / when / rating-col.
-     - Compact: stays 2-col but bumped (124px thumb, bigger type).
+     - Compact: stays 2-col but bumped (132px thumb, bigger type).
      Below 720px both stay at the mobile-friendly base sizing above. */
   @media (min-width: 720px) {
     .name { font-size: 1.3125rem; }
-    .title-row { margin-bottom: 0.5rem; }
-    .meta-line { font-size: 0.9375rem; margin-bottom: 0.55rem; }
+    .title-row { margin-bottom: 0.3rem; }
+    .meta-line { font-size: 0.9375rem; margin-bottom: 0.35rem; }
     .chip { font-size: 0.8125rem; padding: 0.25rem 0.65rem; }
     .note { font-size: 0.9375rem; }
 
@@ -440,20 +444,23 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
 
     /* Compact: stays 2-col but with the desktop bump applied. */
     .card.compact {
-      grid-template-columns: 124px 1fr;
+      grid-template-columns: 132px 1fr;
       gap: 1rem;
       padding: 0.95rem;
       border-radius: 12px;
     }
-    .card.compact .thumb { width: 124px; height: 124px; border-radius: 10px; }
-    .card.compact .lead { padding-right: 5rem; }
-    .card.compact .mobile-tags { gap: 0.4rem; padding-top: 0.6rem; }
+    .card.compact .thumb { width: 132px; height: 132px; border-radius: 10px; }
+    .card.compact .title-row { padding-right: 5rem; }
+    /* The wishlist marker ("–/10" over a WISHLIST pill) is taller than a
+       score, so wishlist cards keep the whole column clear of it. */
+    .card.compact.wishlist .title-row { padding-right: 6.25rem; }
+    .card.compact .mobile-tags { gap: 0.4rem; padding-top: 0.45rem; }
   }
 
-  /* The WISHLIST badge is wider than a numeric rating, so on phones wishlist
-     cards reserve more room on the right or the meta line runs under it. */
+  /* The WISHLIST badge is wider than a numeric rating, so on phones the
+     wishlist title row reserves more room for it. */
   @media (max-width: 719px) {
-    .card.wishlist .lead { padding-right: 5.75rem; }
+    .card.wishlist .title-row { padding-right: 5.25rem; }
   }
 
   /* Inline rating in cards — Rating is rendered with size="md" so it reads
