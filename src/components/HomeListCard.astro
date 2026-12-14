@@ -450,6 +450,12 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
     .card.compact .mobile-tags { gap: 0.4rem; padding-top: 0.6rem; }
   }
 
+  /* The WISHLIST badge is wider than a numeric rating, so on phones wishlist
+     cards reserve more room on the right or the meta line runs under it. */
+  @media (max-width: 719px) {
+    .card.wishlist .lead { padding-right: 5.75rem; }
+  }
+
   /* Inline rating in cards — Rating is rendered with size="md" so it reads
      well on desktop, but on phones we scale it down to roughly sm sizing so
      it doesn't dominate the narrow card. Scoped to .card so other md ratings
