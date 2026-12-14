@@ -184,7 +184,7 @@ const photosBase = env.PUBLIC_PHOTOS_URL ?? '';
   .hero-text {
     min-width: 0;
     font-family: var(--serif);
-    font-size: clamp(1.1rem, 2vw, 1.375rem);
+    font-size: clamp(1.05rem, 1.6vw, 1.1875rem);
     line-height: 1.6;
     color: var(--ink);
     text-wrap: pretty;
@@ -196,7 +196,7 @@ const photosBase = env.PUBLIC_PHOTOS_URL ?? '';
     font-size: clamp(3rem, 8vw, 4.5rem);
     line-height: 0.95;
     letter-spacing: -0.035em;
-    font-weight: 500;
+    font-weight: 800;
     margin: 0 0 1rem;
     color: var(--ink);
   }
@@ -206,14 +206,13 @@ const photosBase = env.PUBLIC_PHOTOS_URL ?? '';
     color: var(--muted);
     margin: 0;
     line-height: 1.5;
-    font-style: italic;
   }
   .hero-sub a {
-    color: var(--terracotta);
-    border-bottom: 1px solid var(--terracotta);
+    color: var(--cobalt);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
     text-decoration: none;
   }
-  .hero-sub a:hover { background: rgba(184, 84, 58, 0.08); }
+  .hero-sub a:hover { text-decoration-thickness: 2px; }
 
   /* iPhone mockup — only the top half is visible; the rest fades to background */
   .phone {
@@ -251,13 +250,12 @@ const photosBase = env.PUBLIC_PHOTOS_URL ?? '';
     object-position: top center;
   }
   .wave {
-    font-style: italic;
-    color: var(--terracotta);
+    color: var(--cobalt);
     display: inline-block;
   }
   .prose {
     font-family: var(--serif);
-    font-size: clamp(1.1rem, 2vw, 1.375rem);
+    font-size: clamp(1.05rem, 1.6vw, 1.1875rem);
     line-height: 1.6;
     color: var(--ink);
     text-wrap: pretty;
@@ -265,9 +263,8 @@ const photosBase = env.PUBLIC_PHOTOS_URL ?? '';
   .prose p { margin: 0 0 1rem; }
   .prose h2 {
     font-family: var(--serif);
-    font-style: italic;
     font-size: clamp(1.5rem, 3vw, 1.875rem);
-    font-weight: 500;
+    font-weight: 700;
     color: var(--ink);
     letter-spacing: -0.015em;
     margin: 2.5rem 0 1rem;
@@ -280,9 +277,8 @@ const photosBase = env.PUBLIC_PHOTOS_URL ?? '';
      read as sub-sections rather than competing with the H2. */
   .prose .sub-head {
     font-family: var(--serif);
-    font-style: italic;
     font-size: 1.25rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--ink);
     letter-spacing: -0.01em;
     margin: 1.75rem 0 0.5rem;
@@ -333,8 +329,7 @@ const photosBase = env.PUBLIC_PHOTOS_URL ?? '';
   .tier-body h3 {
     font-family: var(--serif);
     font-size: 1.375rem;
-    font-weight: 500;
-    font-style: italic;
+    font-weight: 700;
     color: var(--ink);
     letter-spacing: -0.01em;
     line-height: 1.2;
@@ -366,7 +361,6 @@ const photosBase = env.PUBLIC_PHOTOS_URL ?? '';
   /* Worked example card — sits below the rating legend. */
   .example-label {
     color: var(--muted);
-    font-style: italic;
     font-size: 0.95em;
     margin: 1.5rem 0 0.6rem;
   }
@@ -383,9 +377,8 @@ const photosBase = env.PUBLIC_PHOTOS_URL ?? '';
   .prose ul.filters li strong {
     display: block;
     font-family: var(--serif);
-    font-style: italic;
     font-size: 1.375rem;
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: -0.01em;
     color: var(--ink);
     margin-bottom: 0.25rem;
@@ -424,18 +417,17 @@ const photosBase = env.PUBLIC_PHOTOS_URL ?? '';
     background: transparent !important;
     border: 1px dashed var(--rule-strong) !important;
     color: var(--muted) !important;
-    font-style: italic;
     font-weight: 500;
   }
   .ex-cuisine {
-    background: rgba(184, 84, 58, 0.08) !important;
-    border-color: rgba(184, 84, 58, 0.2) !important;
-    color: var(--terracotta) !important;
+    background: var(--mustard-tint) !important;
+    border-color: rgba(214, 160, 0, 0.45) !important;
+    color: var(--ink) !important;
     font-weight: 500;
   }
   .ex-location {
-    background: rgba(45, 69, 56, 0.08) !important;
-    border-color: rgba(45, 69, 56, 0.2) !important;
+    background: rgba(17, 17, 17, 0.08) !important;
+    border-color: rgba(17, 17, 17, 0.2) !important;
     color: var(--forest-soft) !important;
     font-weight: 500;
   }
@@ -462,9 +454,9 @@ const photosBase = env.PUBLIC_PHOTOS_URL ?? '';
     opacity: 0.85;
   }
   .ex-vibe {
-    background: var(--terracotta) !important;
-    color: var(--bg) !important;
-    border-color: var(--terracotta) !important;
+    background: var(--mustard) !important;
+    color: var(--ink) !important;
+    border-color: var(--mustard) !important;
     font-weight: 500;
   }
   .ex-toggle {
@@ -493,17 +485,16 @@ const photosBase = env.PUBLIC_PHOTOS_URL ?? '';
   }
   .prose em {
     font-style: italic;
-    color: var(--terracotta);
+    color: var(--ink);
   }
   .prose .muted {
     color: var(--muted);
-    font-style: italic;
     margin-top: 2.5rem;
   }
   .prose a {
-    color: var(--terracotta);
-    border-bottom: 1px solid var(--terracotta);
+    color: var(--cobalt);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
     text-decoration: none;
   }
-  .prose a:hover { background: rgba(184, 84, 58, 0.08); }
+  .prose a:hover { text-decoration-thickness: 2px; }
 </style>

@@ -1,7 +1,7 @@
 ---
 // Tiered rating display. Three visual tiers based on the score:
-//   • 9.0+   — filled terracotta pill, white number ("Lucas's pick" treatment)
-//   • 7.0–8.9 — terracotta number, muted "/10" denominator
+//   • 9.0+   — filled mustard pill, ink number ("Lucas's pick" treatment)
+//   • 7.0–8.9 — ink number, muted "/10" denominator
 //   • <7.0   — ink number, muted "/10" denominator (same size, NOT muted)
 // Wishlist places (value == null) render nothing.
 interface Props {
@@ -43,8 +43,8 @@ const tier = value == null ? null : value >= 9 ? 'high' : value >= 7 ? 'mid' : '
      plain-text rating; otherwise the taller pill visually pushes the
      meta-line on cards where it's anchored to the top of the title row. */
   .rating-high {
-    background: var(--terracotta);
-    color: var(--bg);
+    background: var(--mustard);
+    color: var(--ink);
     padding: 0 11px;
     border-radius: 999px;
   }
@@ -52,8 +52,8 @@ const tier = value == null ? null : value >= 9 ? 'high' : value >= 7 ? 'mid' : '
   .rating-high.rating-lg { padding: 0 14px; }
   .rating-high .denom { opacity: 0.75; }
 
-  /* Mid tier — terracotta number, muted denom (7.0–8.9) */
-  .rating-mid       { color: var(--terracotta); }
+  /* Mid tier — ink number, muted denom (7.0–8.9) */
+  .rating-mid       { color: var(--ink); }
   .rating-mid .denom { color: var(--muted); }
 
   /* Low tier — ink number, muted denom only. Same size as mid; not shrunk. */

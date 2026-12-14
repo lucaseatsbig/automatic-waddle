@@ -106,7 +106,7 @@ const heroPick = pickRestaurant
 <BaseLayout title="Lucas Eats Big · everywhere I've eaten in Sydney">
   <Masthead active="home" />
 
-  <HomeHero kicker="SYDNEY · UPDATED WEEKLY" igHandle="lucaseatsbig" stats={heroStats} pick={heroPick}>
+  <HomeHero kicker="Sydney, updated weekly." igHandle="lucaseatsbig" stats={heroStats} pick={heroPick}>
     <Fragment slot="title">
       Hi, I'm Lucas.<br />
       This is <em>everywhere I've eaten</em> and my honest thoughts.
@@ -202,11 +202,10 @@ const heroPick = pickRestaurant
   }
   .section-head h2 {
     font-family: var(--serif);
-    font-style: italic;
     font-size: 1.625rem;
     color: var(--ink);
     margin: 0;
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: -0.015em;
   }
   .section-meta {
@@ -214,11 +213,11 @@ const heroPick = pickRestaurant
     font-size: 0.8125rem;
   }
   .section-meta a {
-    color: var(--terracotta);
+    color: var(--cobalt);
     text-decoration: none;
-    border-bottom: 1px solid var(--terracotta);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
   }
-  .section-meta a:hover { background: rgba(184, 84, 58, 0.08); }
+  .section-meta a:hover { text-decoration-thickness: 2px; }
 
   /* Two-layout swap at 900px. Below: recentList[0] is the HeroCard, list
      starts at [1]. Above: HomeHero's side photo carries [0], section HeroCard
@@ -254,9 +253,9 @@ const heroPick = pickRestaurant
     font-size: 0.875rem;
   }
   .see-more a {
-    color: var(--terracotta);
+    color: var(--cobalt);
     text-decoration: none;
-    border-bottom: 1px solid var(--terracotta);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
   }
 
   /* Footer */

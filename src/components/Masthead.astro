@@ -45,11 +45,10 @@ const { active } = Astro.props;
   .brand-link { text-decoration: none; }
   .brand-name {
     font-family: var(--serif);
-    font-style: italic;
     font-size: 1.25rem;
     color: var(--ink);
     letter-spacing: -0.015em;
-    font-weight: 500;
+    font-weight: 700;
     white-space: nowrap;
   }
   /* Desktop bump — bigger logo + nav so the masthead reads with more presence
@@ -59,7 +58,7 @@ const { active } = Astro.props;
     .brand-name { font-size: 1.625rem; }
     .nav { gap: 2.25rem; font-size: 1.1875rem; }
   }
-  .brand-dot { color: var(--terracotta); }
+  .brand-dot { color: var(--cobalt); }
   .nav {
     display: flex;
     gap: 1.5rem;
@@ -71,12 +70,12 @@ const { active } = Astro.props;
     color: var(--muted);
     text-decoration: none;
     padding: 0.25rem 0;
-    border-bottom: 2px solid transparent;
+    border-bottom: 3px solid transparent;
     transition: color 0.1s, border-color 0.1s;
   }
   .nav-link:hover { color: var(--ink); }
   .nav-link.active {
     color: var(--ink);
-    border-bottom-color: var(--terracotta);
+    border-bottom-color: var(--mustard);
   }
 </style>

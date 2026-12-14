@@ -110,7 +110,7 @@ const refJson = JSON.stringify(clientReferenceData).replace(/</g, '\\u003c');
 <BaseLayout title="All places · Lucas Eats Big">
   <Masthead active="all" />
 
-  <PageHead kicker="FILTER · BROWSE" wideLede>
+  <PageHead wideLede>
     <Fragment slot="title">Every place, all in one list.</Fragment>
   </PageHead>
 
@@ -812,8 +812,7 @@ const refJson = JSON.stringify(clientReferenceData).replace(/</g, '\\u003c');
   .empty h2 {
     font-family: var(--serif);
     font-size: clamp(1.5rem, 3vw, 1.875rem);
-    font-style: italic;
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: -0.015em;
     color: var(--ink);
     margin: 0 0 0.75rem;
@@ -845,13 +844,13 @@ const refJson = JSON.stringify(clientReferenceData).replace(/</g, '\\u003c');
   }
   .empty-actions .btn-clear:hover { background: var(--forest-soft); }
   .empty-actions .btn-dm {
-    color: var(--terracotta);
+    color: var(--cobalt);
     font-family: var(--sans);
     font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
-    border-bottom: 1px solid var(--terracotta);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
     padding: 0.1rem 0;
   }
-  .empty-actions .btn-dm:hover { background: rgba(184, 84, 58, 0.08); }
+  .empty-actions .btn-dm:hover { text-decoration-thickness: 2px; }
 </style>

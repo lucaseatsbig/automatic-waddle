@@ -157,7 +157,7 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
      Without this, mobile Safari leaves the :hover state stuck on the last
      tapped card until you tap elsewhere — looks like a stray orange border. */
   @media (hover: hover) {
-    .card:hover { border-color: var(--terracotta); background: var(--paper); }
+    .card:hover { border-color: var(--ink); background: var(--paper); }
     .card.wishlist:hover { border-color: var(--forest-soft); }
   }
   .card.wishlist {
@@ -197,8 +197,8 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
       135deg,
       var(--paper) 0,
       var(--paper) 8px,
-      rgba(26, 40, 32, 0.04) 8px,
-      rgba(26, 40, 32, 0.04) 16px
+      rgba(17, 17, 17, 0.04) 8px,
+      rgba(17, 17, 17, 0.04) 16px
     );
   }
 
@@ -228,7 +228,7 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
   .name {
     font-family: var(--serif);
     font-size: 1.0625rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--ink);
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -282,8 +282,8 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
     font-weight: 600;
     text-transform: uppercase;
     color: var(--forest-soft);
-    background: rgba(45, 69, 56, 0.1);
-    border: 1px solid rgba(45, 69, 56, 0.3);
+    background: rgba(17, 17, 17, 0.1);
+    border: 1px solid rgba(17, 17, 17, 0.3);
     padding: 0.18rem 0.5rem;
     border-radius: 999px;
     line-height: 1.2;
@@ -317,7 +317,6 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
     font-family: var(--serif);
     color: var(--ink);
     font-size: 0.8125rem;
-    font-style: italic;
     margin: 0.3rem 0 0;
     line-height: 1.4;
     opacity: 0.75;
@@ -365,8 +364,8 @@ const mobileOverflowWide = Math.max(0, sortedTags.length - 3);
     color: var(--ink);
     white-space: nowrap;
   }
-  .chip-vibe { background: rgba(184, 84, 58, 0.08); border-color: rgba(184, 84, 58, 0.2); color: var(--terracotta); }
-  .chip-dietary { background: rgba(45, 69, 56, 0.08); border-color: rgba(45, 69, 56, 0.2); color: var(--forest-soft); }
+  .chip-vibe { background: var(--mustard-tint); border-color: rgba(214, 160, 0, 0.45); color: var(--ink); }
+  .chip-dietary { background: rgba(17, 17, 17, 0.08); border-color: rgba(17, 17, 17, 0.2); color: var(--forest-soft); }
   .more-tags {
     font-family: var(--sans);
     font-size: 0.6875rem;

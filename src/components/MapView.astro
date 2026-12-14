@@ -187,8 +187,8 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
   // Soft, off-white styling so the map blends with the editorial palette.
   const mapStyles: any[] = [
     { elementType: 'geometry', stylers: [{ color: '#f5ede0' }] },
-    { elementType: 'labels.text.fill', stylers: [{ color: '#1A2820' }] },
-    { elementType: 'labels.text.stroke', stylers: [{ color: '#FFF8F0' }] },
+    { elementType: 'labels.text.fill', stylers: [{ color: '#111111' }] },
+    { elementType: 'labels.text.stroke', stylers: [{ color: '#FAFAF7' }] },
     { featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{ color: '#cdbfa4' }] },
     { featureType: 'poi', stylers: [{ visibility: 'off' }] },
     { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#d8e1c8' }] },
@@ -236,9 +236,9 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
     return {
       path: maps.SymbolPath.CIRCLE,
       scale: 7,
-      fillColor: visited ? '#B8543A' : '#2D4538',
+      fillColor: visited ? '#111111' : '#2D4538',
       fillOpacity: 0.95,
-      strokeColor: '#FFF8F0',
+      strokeColor: '#FAFAF7',
       strokeWeight: 2,
     };
   }
@@ -280,7 +280,7 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
       fullscreenControl: false,
       gestureHandling: 'greedy',
       styles: mapStyles,
-      backgroundColor: '#FFF8F0',
+      backgroundColor: '#FAFAF7',
     });
     mapRef = map;
 
@@ -523,7 +523,7 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
             scale: 8,
             fillColor: '#1a73e8',
             fillOpacity: 1,
-            strokeColor: '#FFF8F0',
+            strokeColor: '#FAFAF7',
             strokeWeight: 3,
           },
         });
@@ -598,7 +598,7 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
 <style is:global>
   /* Strip Google's InfoWindow shell — the default white border + drop shadow
      fights with our card styling. We make the IW container transparent and
-     let `.popup-card` provide the cream background, border, and shadow. */
+     let `.popup-card` provide the background, border, and shadow. */
   .gm-style-iw.gm-style-iw-c {
     padding: 0 !important;
     background: transparent !important;
@@ -618,17 +618,17 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
   .gm-style-iw button.gm-ui-hover-effect { display: none !important; }
 
   /* The popup card itself — uses the same elements & rhythm as HomeListCard:
-     cream background, soft border, italic-serif name, terracotta rating,
+     light background, soft border, bold name, ink rating,
      ink-pill "Open in Maps" button matching the rating-card on detail pages. */
   .popup-card {
     font-family: var(--sans, system-ui, sans-serif);
-    color: var(--ink, #1A2820);
+    color: var(--ink, #111111);
     width: 232px;
-    background: var(--bg, #FFF8F0);
-    border: 1px solid var(--rule, rgba(26, 40, 32, 0.12));
+    background: var(--bg, #FAFAF7);
+    border: 1px solid var(--rule, rgba(17, 17, 17, 0.12));
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 6px 18px rgba(26, 40, 32, 0.16);
+    box-shadow: 0 6px 18px rgba(17, 17, 17, 0.16);
   }
   .popup-card .popup-main {
     display: block;
@@ -644,7 +644,7 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
     aspect-ratio: 16 / 10;
     background-size: cover;
     background-position: center;
-    background-color: var(--paper, #FDF3E2);
+    background-color: var(--paper, #F0F0EB);
   }
   .popup-card .popup-close {
     position: absolute;
@@ -655,24 +655,24 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
     border-radius: 50%;
     border: 0;
     background: rgba(255, 248, 240, 0.95);
-    color: var(--ink, #1A2820);
+    color: var(--ink, #111111);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 1px 4px rgba(26, 40, 32, 0.3);
+    box-shadow: 0 1px 4px rgba(17, 17, 17, 0.3);
     padding: 0;
     transition: background 0.1s, transform 0.1s;
   }
-  .popup-card .popup-close:hover { background: #FFF8F0; }
+  .popup-card .popup-close:hover { background: #FAFAF7; }
   .popup-card .popup-close:active { transform: scale(0.94); }
   .popup-card .popup-photo.no-photo {
     background-image: repeating-linear-gradient(
       135deg,
-      var(--paper, #FDF3E2) 0,
-      var(--paper, #FDF3E2) 8px,
-      rgba(26, 40, 32, 0.04) 8px,
-      rgba(26, 40, 32, 0.04) 16px
+      var(--paper, #F0F0EB) 0,
+      var(--paper, #F0F0EB) 8px,
+      rgba(17, 17, 17, 0.04) 8px,
+      rgba(17, 17, 17, 0.04) 16px
     );
   }
   .popup-card .popup-info {
@@ -686,12 +686,11 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
   }
   .popup-card .popup-name {
     font-family: var(--serif, Georgia, serif);
-    font-style: italic;
-    font-weight: 500;
+    font-weight: 700;
     font-size: 1.0625rem;
     line-height: 1.2;
     letter-spacing: -0.01em;
-    color: var(--ink, #1A2820);
+    color: var(--ink, #111111);
     flex: 1 1 auto;
     min-width: 0;
     display: -webkit-box;
@@ -703,13 +702,13 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
     font-family: var(--serif, Georgia, serif);
     font-size: 1rem;
     font-weight: 600;
-    color: var(--terracotta, #B8543A);
+    color: var(--ink, #111111);
     line-height: 1;
     flex: 0 0 auto;
   }
   .popup-card .popup-rating span {
     font-size: 0.6875rem;
-    color: var(--muted, rgba(26, 40, 32, 0.6));
+    color: var(--muted, rgba(17, 17, 17, 0.6));
     font-weight: 400;
     margin-left: 0.05rem;
   }
@@ -721,12 +720,12 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
     text-transform: uppercase;
     flex: 0 0 auto;
   }
-  .popup-card .popup-status.visited { color: var(--terracotta, #B8543A); }
+  .popup-card .popup-status.visited { color: var(--ink, #111111); }
   .popup-card .popup-status.wishlist { color: var(--forest-soft, #2D4538); }
   .popup-card .popup-meta {
     font-family: var(--sans, system-ui, sans-serif);
     font-size: 0.75rem;
-    color: var(--muted, rgba(26, 40, 32, 0.6));
+    color: var(--muted, rgba(17, 17, 17, 0.6));
     margin-top: 0.2rem;
     white-space: nowrap;
     overflow: hidden;
@@ -737,8 +736,8 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
     margin: 0 0.5rem 0.55rem;
     padding: 0.55rem 0.75rem;
     border-radius: 999px;
-    background: var(--ink, #1A2820);
-    color: var(--bg, #FFF8F0);
+    background: var(--ink, #111111);
+    color: var(--bg, #FAFAF7);
     font-family: var(--sans, system-ui, sans-serif);
     font-size: 0.8125rem;
     font-weight: 500;
@@ -808,7 +807,7 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
     font-family: var(--sans);
     font-size: 0.8125rem;
     color: var(--ink);
-    box-shadow: 0 2px 8px rgba(26, 40, 32, 0.08);
+    box-shadow: 0 2px 8px rgba(17, 17, 17, 0.08);
     z-index: 5;
     pointer-events: none;
   }
@@ -824,10 +823,10 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    border: 2px solid #FFF8F0;
-    box-shadow: 0 0 0 1px rgba(26, 40, 32, 0.15);
+    border: 2px solid #FAFAF7;
+    box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.15);
   }
-  .dot-visited { background: var(--terracotta); }
+  .dot-visited { background: var(--mustard); }
   .dot-wishlist { background: var(--forest-soft); }
 
   /* Locate button — bottom-right of the map */
@@ -845,7 +844,7 @@ const initialVisibleJson = JSON.stringify([...initialIdSet]).replace(/</g, '\\u0
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 8px rgba(26, 40, 32, 0.12);
+    box-shadow: 0 2px 8px rgba(17, 17, 17, 0.12);
     transition: background 0.1s, color 0.1s, transform 0.1s;
     z-index: 5;
   }

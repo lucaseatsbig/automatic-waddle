@@ -376,8 +376,8 @@ const seoImage = `/api/og/${restaurant.slug}.jpg`;
         135deg,
         var(--paper) 0px,
         var(--paper) 14px,
-        rgba(26, 40, 32, 0.04) 14px,
-        rgba(26, 40, 32, 0.04) 28px
+        rgba(17, 17, 17, 0.04) 14px,
+        rgba(17, 17, 17, 0.04) 28px
       );
   }
 
@@ -398,8 +398,8 @@ const seoImage = `/api/og/${restaurant.slug}.jpg`;
     margin: 0;
     font-family: var(--serif);
     font-size: clamp(2.4rem, 7vw, 3.6rem);
-    font-weight: 500;
-    letter-spacing: -0.03em;
+    font-weight: 800;
+    letter-spacing: -0.035em;
     color: var(--ink);
     line-height: 1.02;
   }
@@ -421,13 +421,13 @@ const seoImage = `/api/og/${restaurant.slug}.jpg`;
     border: 1px solid transparent;
   }
   .chip-cuisine {
-    background: rgba(184, 84, 58, 0.08);
-    border-color: rgba(184, 84, 58, 0.2);
-    color: var(--terracotta);
+    background: var(--mustard-tint);
+    border-color: rgba(214, 160, 0, 0.45);
+    color: var(--ink);
   }
   .chip-location {
-    background: rgba(45, 69, 56, 0.08);
-    border-color: rgba(45, 69, 56, 0.2);
+    background: rgba(17, 17, 17, 0.08);
+    border-color: rgba(17, 17, 17, 0.2);
     color: var(--forest-soft);
   }
   .chip-location .pin {
@@ -457,8 +457,8 @@ const seoImage = `/api/og/${restaurant.slug}.jpg`;
     border: 1px solid var(--rule);
     color: var(--ink);
   }
-  .chip-vibe { background: rgba(184, 84, 58, 0.08); border-color: rgba(184, 84, 58, 0.2); color: var(--terracotta); }
-  .chip-dietary { background: rgba(45, 69, 56, 0.08); border-color: rgba(45, 69, 56, 0.2); color: var(--forest-soft); }
+  .chip-vibe { background: var(--mustard-tint); border-color: rgba(214, 160, 0, 0.45); color: var(--ink); }
+  .chip-dietary { background: rgba(17, 17, 17, 0.08); border-color: rgba(17, 17, 17, 0.2); color: var(--forest-soft); }
 
   /* Rating card */
   .rating-card {
@@ -487,8 +487,8 @@ const seoImage = `/api/og/${restaurant.slug}.jpg`;
   .big-rating {
     font-family: var(--serif);
     font-size: 2.5rem;
-    font-weight: 500;
-    color: var(--terracotta);
+    font-weight: 700;
+    color: var(--ink);
     margin-top: 0.3rem;
     line-height: 1;
     letter-spacing: -0.02em;
@@ -496,7 +496,6 @@ const seoImage = `/api/og/${restaurant.slug}.jpg`;
   .big-rating.wishlist-status {
     color: var(--forest-soft);
     font-size: 1.6rem;
-    font-style: italic;
   }
   .denom {
     font-size: 0.875rem;
@@ -524,8 +523,8 @@ const seoImage = `/api/og/${restaurant.slug}.jpg`;
   }
   .score-explainer:hover,
   .score-explainer:focus-visible {
-    color: var(--terracotta);
-    border-bottom-color: var(--terracotta);
+    color: var(--ink);
+    border-bottom-color: var(--ink);
   }
   .rating-card hr {
     border: none;
@@ -573,11 +572,10 @@ const seoImage = `/api/og/${restaurant.slug}.jpg`;
   /* Section head */
   .section-head {
     font-family: var(--serif);
-    font-style: italic;
     font-size: 1.5rem;
     color: var(--ink);
     margin: 3rem 0 1.25rem;
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: -0.015em;
   }
 
@@ -616,8 +614,8 @@ const seoImage = `/api/og/${restaurant.slug}.jpg`;
   .visit-rating {
     font-family: var(--serif);
     font-size: 1.625rem;
-    font-weight: 500;
-    color: var(--terracotta);
+    font-weight: 700;
+    color: var(--ink);
     margin-top: 0.6rem;
     letter-spacing: -0.01em;
   }
@@ -661,7 +659,7 @@ const seoImage = `/api/og/${restaurant.slug}.jpg`;
     border-radius: 999px;
     font-size: 0.8125rem;
   }
-  .star { color: var(--terracotta); }
+  .star { color: var(--ink); }
   .visit-photos {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -684,19 +682,18 @@ const seoImage = `/api/og/${restaurant.slug}.jpg`;
     display: inline-block;
     margin-top: 0.85rem;
     font-family: var(--sans);
-    color: var(--terracotta);
+    color: var(--cobalt);
     font-size: 0.875rem;
     text-decoration: none;
-    border-bottom: 1px solid var(--terracotta);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
   }
-  .ig-link:hover { background: rgba(184, 84, 58, 0.08); }
+  .ig-link:hover { text-decoration-thickness: 2px; }
 
   /* Wishlist block */
   .wishlist-block p {
     font-family: var(--serif);
     color: var(--ink);
     opacity: 0.8;
-    font-style: italic;
     line-height: 1.6;
     font-size: 1.0625rem;
     max-width: 60ch;

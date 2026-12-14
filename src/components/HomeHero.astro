@@ -25,25 +25,7 @@ const { kicker, igHandle, stats = [] as StatItem[], pick } = Astro.props as Prop
     <p class="kicker">
       {kicker}
       {igHandle && (
-        <>
-          <span class="kicker-handle">
-            {' · '}
-            <a href={`https://instagram.com/${igHandle}`} target="_blank" rel="noopener noreferrer">@{igHandle.toUpperCase()}</a>
-          </span>
-          <a
-            class="kicker-handle-icon"
-            href={`https://instagram.com/${igHandle}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`@${igHandle} on Instagram`}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8" />
-              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
-            </svg>
-          </a>
-        </>
+        <> Follow along on <a href={`https://instagram.com/${igHandle}`} target="_blank" rel="noopener noreferrer">@{igHandle}</a></>
       )}
     </p>
     <h1><slot name="title" /></h1>
@@ -103,70 +85,49 @@ const { kicker, igHandle, stats = [] as StatItem[], pick } = Astro.props as Prop
     }
   }
 
-  /* Kicker — same look as PageHead with an optional terracotta IG link suffix */
+  /* Plain one-line intro above the headline: sentence case, no rule or
+     letter-spaced capitals. The Instagram handle is an ordinary link. */
   .kicker {
     font-family: var(--sans);
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
+    font-size: 0.9375rem;
     color: var(--muted);
-    font-weight: 600;
+    font-weight: 400;
     margin: 0 0 1rem;
-    text-transform: uppercase;
-  }
-  .kicker::before {
-    content: '';
-    display: inline-block;
-    width: 32px;
-    border-top: 2px solid var(--terracotta);
-    vertical-align: middle;
-    margin-right: 0.6rem;
   }
   .kicker a {
-    color: var(--terracotta);
+    color: var(--cobalt);
+    font-weight: 600;
     text-decoration: none;
-    border-bottom: 1px solid var(--terracotta);
   }
-  .kicker a:hover { background: rgba(184, 84, 58, 0.08); }
-  /* Desktop shows the @handle text; mobile collapses to a small IG icon
-     so the kicker line doesn't run long or wrap. */
-  .kicker-handle-icon {
-    display: none;
-    margin-left: 0.5rem;
-    color: var(--terracotta);
-    border: none !important;
-    vertical-align: middle;
-    line-height: 0;
-    padding: 2px;
-  }
-  .kicker-handle-icon:hover { background: transparent !important; }
-  @media (max-width: 600px) {
-    .kicker-handle { display: none; }
-    .kicker-handle-icon { display: inline-flex; }
-  }
+  .kicker a:hover { text-decoration: underline; }
 
   /* Headline — slightly smaller than the original spec so the headline doesn't
      dominate the viewport and the cards beneath it are more visible. */
   .hh-text h1 {
     font-family: var(--serif);
     font-size: clamp(2.4rem, 5.8vw, 4.25rem);
-    font-weight: 500;
+    font-weight: 800;
     line-height: 1.04;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.035em;
     color: var(--ink);
     margin: 0;
   }
   .hh-text h1 :global(em) {
-    font-style: italic;
-    color: var(--terracotta);
-    font-weight: 500;
+    font-style: normal;
+    font-weight: inherit;
+    color: inherit;
+    /* Thick mustard underline instead of a coloured or highlighted phrase.
+       skip-ink off so the line runs unbroken under descenders. */
+    text-decoration: underline;
+    text-decoration-color: var(--mustard);
+    text-decoration-thickness: 0.14em;
+    text-underline-offset: 0.1em;
+    text-decoration-skip-ink: none;
   }
 
 
-  /* Hero CTA — pill button rendered via the optional `cta` slot. Uses the
-     terracotta accent at full saturation to draw the eye toward the main
-     "browse the database" entry point. */
   /* Hero CTA — clean single-line pill that sits at the right end of the
-     stats row. Soft terracotta with a layered shadow for a bit of lift, and
+     stats row. Mustard fill with a layered shadow for a bit of lift, and
      an arrow that nudges right on hover. */
   .hh-text :global(.hero-cta) {
     display: inline-flex;
@@ -174,8 +135,8 @@ const { kicker, igHandle, stats = [] as StatItem[], pick } = Astro.props as Prop
     gap: 0.45rem;
     flex-shrink: 0;
     padding: 0.6rem 1.15rem;
-    background: var(--terracotta);
-    color: var(--bg);
+    background: var(--mustard);
+    color: var(--ink);
     border-radius: 999px;
     font-family: var(--sans);
     font-size: 0.875rem;
@@ -184,16 +145,17 @@ const { kicker, igHandle, stats = [] as StatItem[], pick } = Astro.props as Prop
     text-decoration: none;
     white-space: nowrap;
     box-shadow:
-      0 1px 2px rgba(184, 84, 58, 0.2),
-      0 4px 14px rgba(184, 84, 58, 0.12);
+      0 1px 2px rgba(17, 17, 17, 0.2),
+      0 4px 14px rgba(17, 17, 17, 0.12);
     transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
   }
   .hh-text :global(.hero-cta:hover) {
     background: var(--ink);
+    color: var(--bg);
     transform: translateY(-1px);
     box-shadow:
-      0 2px 4px rgba(26, 40, 32, 0.18),
-      0 8px 20px rgba(26, 40, 32, 0.14);
+      0 2px 4px rgba(17, 17, 17, 0.18),
+      0 8px 20px rgba(17, 17, 17, 0.14);
   }
   .hh-text :global(.hero-cta .arrow) {
     display: inline-block;
@@ -224,7 +186,7 @@ const { kicker, igHandle, stats = [] as StatItem[], pick } = Astro.props as Prop
   .stat-num {
     font-family: var(--serif);
     font-size: 1.75rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--ink);
     line-height: 1;
     letter-spacing: -0.02em;
@@ -275,7 +237,7 @@ const { kicker, igHandle, stats = [] as StatItem[], pick } = Astro.props as Prop
     border-radius: 18px;
     overflow: hidden;
     background: var(--paper);
-    box-shadow: 0 24px 60px rgba(26, 40, 32, 0.18);
+    box-shadow: 0 24px 60px rgba(17, 17, 17, 0.18);
     text-decoration: none;
   }
   .pick-photo img {
@@ -297,8 +259,8 @@ const { kicker, igHandle, stats = [] as StatItem[], pick } = Astro.props as Prop
       135deg,
       var(--paper) 0,
       var(--paper) 12px,
-      rgba(26, 40, 32, 0.04) 12px,
-      rgba(26, 40, 32, 0.04) 24px
+      rgba(17, 17, 17, 0.04) 12px,
+      rgba(17, 17, 17, 0.04) 24px
     );
   }
 
@@ -312,11 +274,11 @@ const { kicker, igHandle, stats = [] as StatItem[], pick } = Astro.props as Prop
     padding: 17px 26px 19px;
     text-decoration: none;
     color: inherit;
-    box-shadow: 0 6px 20px rgba(26, 40, 32, 0.1);
+    box-shadow: 0 6px 20px rgba(17, 17, 17, 0.1);
     transition: border-color 0.1s;
   }
   @media (hover: hover) {
-    .pick-callout:hover { border-color: var(--terracotta); }
+    .pick-callout:hover { border-color: var(--ink); }
   }
   .pick-kicker {
     font-family: var(--sans);
@@ -324,13 +286,13 @@ const { kicker, igHandle, stats = [] as StatItem[], pick } = Astro.props as Prop
     letter-spacing: 0.12em;
     text-transform: uppercase;
     font-weight: 600;
-    color: var(--terracotta);
+    color: var(--ink);
     margin-bottom: 0.45rem;
   }
   .pick-name {
     font-family: var(--serif);
     font-size: 1.5rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--ink);
     line-height: 1.2;
     letter-spacing: -0.01em;
