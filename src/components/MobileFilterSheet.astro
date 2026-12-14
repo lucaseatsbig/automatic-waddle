@@ -147,11 +147,7 @@ for (const slug of filters.vibes ?? []) {
       the restaurant list below stays as visible as it would without the CTA. */}
   {activeCount === 0 && !filters.q && (
     <div class="mfs-trigger-cta" aria-hidden="true">
-      <span class="mfs-trigger-cta-label">Tap to filter</span>
-      <svg class="mfs-trigger-cta-arrow" width="44" height="32" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 5 C 12 7, 22 12, 28 16 S 36 26, 38 30" />
-        <path d="M38 24 L 38 30 L 32 28" />
-      </svg>
+      <span class="mfs-trigger-cta-label">Tap Filters to narrow it down</span>
     </div>
   )}
 
@@ -199,7 +195,7 @@ for (const slug of filters.vibes ?? []) {
   </form>
 
   <div class="mfs-sort-row">
-    <span class="mfs-sort-label">Sort</span>
+    <span class="mfs-sort-label">Sort:</span>
     <a class="mfs-sort-cycle" href={nextSortHref} aria-label={`Sorted by ${SORT_LONG_LABELS[sort]}. Tap to cycle.`}>
       <span>{SORT_LONG_LABELS[sort]}</span>
       <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -663,40 +659,20 @@ for (const slug of filters.vibes ?? []) {
       background: var(--paper);
     }
 
-    /* Floats above the bar in the page-head's bottom padding so it consumes
-       zero vertical layout space — the restaurant list isn't pushed down. The
-       right-side padding is calibrated so the arrow's tip lands roughly over
-       the centre of the Filters button. */
+    /* Plain one-line hint that floats above the bar in the page-head's
+       bottom padding, so it takes no vertical layout space and the list below
+       isn't pushed down. Right-aligned so it sits over the Filters button. */
     .mfs-trigger-cta {
       position: absolute;
-      bottom: calc(100% - 0.25rem);
-      right: 0;
-      padding-right: 3.6rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.4rem;
-      color: var(--cobalt);
+      bottom: calc(100% + 0.35rem);
+      right: 0.15rem;
+      color: var(--muted);
       pointer-events: none;
       z-index: 1;
     }
     .mfs-trigger-cta-label {
       font-family: var(--sans);
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding-top: 0.2rem;
-    }
-    .mfs-trigger-cta-arrow {
-      animation: mfs-trigger-cta-nudge 1.6s ease-in-out infinite;
-      flex-shrink: 0;
-    }
-    @keyframes mfs-trigger-cta-nudge {
-      0%, 100% { transform: translate(0, 0); }
-      50%      { transform: translate(2px, 3px); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .mfs-trigger-cta-arrow { animation: none; }
+      font-size: 0.8125rem;
     }
     /* Row 1: search input + Filters trigger */
     .mfs-search-row {
@@ -775,10 +751,7 @@ for (const slug of filters.vibes ?? []) {
     }
     .mfs-sort-label {
       font-family: var(--sans);
-      font-size: 0.6875rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-weight: 600;
+      font-size: 0.8125rem;
       color: var(--muted);
     }
     .mfs-sort-cycle {
@@ -807,8 +780,7 @@ for (const slug of filters.vibes ?? []) {
   }
 
   /* Trigger — height matches the search input for visual alignment in row 1.
-     Subtle gradient + drop shadow telegraph "pressable" on touch devices that
-     have no hover state to reveal interactivity. */
+     Flat, like the search box beside it. */
   .mfs-trigger {
     position: relative;
     display: inline-flex;
@@ -818,56 +790,20 @@ for (const slug of filters.vibes ?? []) {
     padding: 0 0.95rem;
     border-radius: 999px;
     border: 1px solid var(--rule-strong);
-    background: linear-gradient(180deg, var(--bg) 0%, var(--paper) 100%);
+    background: var(--bg);
     color: var(--ink);
     font-family: var(--sans);
     font-size: 0.8125rem;
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      0 1px 2px rgba(17, 17, 17, 0.06),
-      0 2px 5px rgba(17, 17, 17, 0.10);
-    transition: background 0.1s, border-color 0.1s, color 0.1s,
-                transform 0.08s ease, box-shadow 0.12s ease;
+    transition: background 0.1s, border-color 0.1s, color 0.1s;
   }
-  .mfs-trigger:active {
-    transform: translateY(1px);
-    box-shadow:
-      inset 0 1px 2px rgba(17, 17, 17, 0.08),
-      0 1px 1px rgba(17, 17, 17, 0.05);
-  }
+  .mfs-trigger:active { background: var(--paper); }
   .mfs-trigger.on {
-    background: linear-gradient(180deg, var(--ink) 0%, var(--forest-soft) 100%);
+    background: var(--ink);
     border-color: var(--ink);
     color: var(--bg);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.10),
-      0 2px 6px rgba(17, 17, 17, 0.20),
-      0 1px 2px rgba(17, 17, 17, 0.10);
-  }
-  /* Soft pulsing ring while no filters are applied — pairs with the
-     above-bar arrow to signal "tap me." Disappears once .on is set so it
-     doesn't keep pulsing after the user has engaged. */
-  @media (max-width: 768px) {
-    .mfs-trigger:not(.on)::after {
-      content: '';
-      position: absolute;
-      inset: -2px;
-      border-radius: 999px;
-      pointer-events: none;
-      box-shadow: 0 0 0 0 rgba(17, 17, 17, 0.45);
-      animation: mfs-trigger-pulse 1.8s ease-out infinite;
-    }
-    @keyframes mfs-trigger-pulse {
-      0%   { box-shadow: 0 0 0 0   rgba(17, 17, 17, 0.40); }
-      70%  { box-shadow: 0 0 0 8px rgba(17, 17, 17, 0);    }
-      100% { box-shadow: 0 0 0 0   rgba(17, 17, 17, 0);    }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .mfs-trigger:not(.on)::after { animation: none; }
-    }
   }
 
   /* Applied filter chips next to the trigger */
