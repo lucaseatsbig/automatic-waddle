@@ -177,7 +177,7 @@ const filterCount =
       <div class="pill-select" data-name="sort">
         <input type="hidden" name="sort" value={sort === 'name' ? '' : sort} />
         <button type="button" class:list={['pill', { on: sort !== 'name' }]} data-pill-trigger>
-          <span class="meta">Sort</span>
+          <span class="meta">Sort:</span>
           <span class="label">{sortLabels[sort]}</span>
           <span class="caret" aria-hidden="true">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -648,11 +648,8 @@ const filterCount =
     line-height: 1;
   }
   .pill .meta {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-weight: 400;
     color: var(--muted);
-    text-transform: uppercase;
   }
   .pill .label { font-weight: 500; }
   .pill.on {
