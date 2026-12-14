@@ -3,7 +3,8 @@
 // the two never drift out of alignment. The h1 and lede are slotted so the
 // caller can include inline markup (em, a, br, etc.) inside them.
 interface Props {
-  kicker: string;
+  /** Optional plain-text line above the headline. */
+  kicker?: string;
   /** Drop the 56ch max-width on the lede so a short instructional sentence
    *  can sit on one line at desktop width. */
   wideLede?: boolean;
@@ -11,7 +12,7 @@ interface Props {
 const { kicker, wideLede = false } = Astro.props;
 ---
 <section class:list={['page-head', { 'wide-lede': wideLede }]}>
-  <p class="kicker">{kicker}</p>
+  {kicker && <p class="kicker">{kicker}</p>}
   <h1><slot name="title" /></h1>
   <p class="lede"><slot name="lede" /></p>
 </section>
@@ -25,37 +26,36 @@ const { kicker, wideLede = false } = Astro.props;
   @media (max-width: 600px) {
     .page-head { padding-left: 1rem; padding-right: 1rem; }
   }
+  /* Plain one-line intro above the headline: sentence case, no rule or
+     letter-spaced capitals. */
   .kicker {
     font-family: var(--sans);
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
+    font-size: 0.9375rem;
     color: var(--muted);
-    font-weight: 600;
-    margin: 0 0 1.5rem;
-    text-transform: uppercase;
-  }
-  .kicker::before {
-    content: '';
-    display: inline-block;
-    width: 32px;
-    border-top: 2px solid var(--terracotta);
-    vertical-align: middle;
-    margin-right: 0.6rem;
+    font-weight: 400;
+    margin: 0 0 1rem;
   }
   .page-head h1 {
     font-family: var(--serif);
     font-size: clamp(2.4rem, 5vw, 4rem);
-    font-weight: 500;
+    font-weight: 800;
     line-height: 1.05;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.035em;
     color: var(--ink);
     margin: 0;
   }
   /* Inline markup the caller drops into the title slot (em, etc.) */
   .page-head h1 :global(em) {
-    font-style: italic;
-    color: var(--terracotta);
-    font-weight: 500;
+    font-style: normal;
+    font-weight: inherit;
+    color: inherit;
+    /* Thick mustard underline instead of a coloured or highlighted phrase.
+       skip-ink off so the line runs unbroken under descenders. */
+    text-decoration: underline;
+    text-decoration-color: var(--mustard);
+    text-decoration-thickness: 0.14em;
+    text-underline-offset: 0.1em;
+    text-decoration-skip-ink: none;
   }
   .lede {
     margin: 1.5rem 0 0;
@@ -66,11 +66,11 @@ const { kicker, wideLede = false } = Astro.props;
   }
   .page-head.wide-lede .lede { max-width: none; }
   .lede :global(a) {
-    color: var(--terracotta);
+    color: var(--cobalt);
     text-decoration: none;
-    border-bottom: 1px solid var(--terracotta);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
   }
   .lede :global(a:hover) {
-    background: rgba(184, 84, 58, 0.08);
+    text-decoration-thickness: 2px;
   }
 </style>

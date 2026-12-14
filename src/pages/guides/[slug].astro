@@ -170,7 +170,7 @@ const updated = formatDate(post.published_at ?? post.generated_at);
     )}
 
     <header class="head">
-      <p class="kicker">{post.kind.toUpperCase()} · GUIDE{updated && <> · UPDATED {updated.toUpperCase()}</>}</p>
+      <p class="kicker">{post.kind.charAt(0).toUpperCase() + post.kind.slice(1)} guide{updated && <>, updated {updated}</>}</p>
       <h1>{post.title}</h1>
       <p class="lede">{post.description}</p>
     </header>
@@ -232,27 +232,16 @@ const updated = formatDate(post.published_at ?? post.generated_at);
   .head { margin-bottom: 2rem; }
   .kicker {
     font-family: var(--sans);
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
+    font-size: 0.9375rem;
     color: var(--muted);
-    font-weight: 600;
     margin: 0 0 1rem;
-    text-transform: uppercase;
-  }
-  .kicker::before {
-    content: '';
-    display: inline-block;
-    width: 32px;
-    border-top: 2px solid var(--terracotta);
-    vertical-align: middle;
-    margin-right: 0.6rem;
   }
   .head h1 {
     font-family: var(--serif);
     font-size: clamp(2rem, 5vw, 3.25rem);
-    font-weight: 500;
+    font-weight: 800;
     line-height: 1.05;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.035em;
     color: var(--ink);
     margin: 0;
   }
@@ -266,9 +255,8 @@ const updated = formatDate(post.published_at ?? post.generated_at);
   /* Markdown body — :global so the rules reach generated HTML inside .prose */
   .prose :global(h2) {
     font-family: var(--serif);
-    font-style: italic;
     font-size: 1.5rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--ink);
     margin: 2.25rem 0 0.75rem;
     letter-spacing: -0.015em;
@@ -276,7 +264,7 @@ const updated = formatDate(post.published_at ?? post.generated_at);
   .prose :global(h3) {
     font-family: var(--serif);
     font-size: 1.1875rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--ink);
     margin: 1.75rem 0 0.5rem;
   }
@@ -299,25 +287,23 @@ const updated = formatDate(post.published_at ?? post.generated_at);
   .prose :global(li) { margin-bottom: 0.4rem; }
   .prose :global(strong) { font-weight: 600; }
   .prose :global(a) {
-    color: var(--terracotta);
+    color: var(--cobalt);
     text-decoration: none;
-    border-bottom: 1px solid var(--terracotta);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
   }
-  .prose :global(a:hover) { background: rgba(184, 84, 58, 0.08); }
+  .prose :global(a:hover) { text-decoration-thickness: 2px; }
   .prose :global(blockquote) {
-    border-left: 3px solid var(--terracotta);
+    border-left: 3px solid var(--mustard);
     padding-left: 1rem;
     margin: 1rem 0;
-    font-style: italic;
     color: var(--muted);
   }
 
   .featured { margin-top: 3rem; }
   .featured h2 {
     font-family: var(--serif);
-    font-style: italic;
     font-size: 1.5rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--ink);
     margin: 0 0 1.25rem;
     letter-spacing: -0.015em;

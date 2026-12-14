@@ -98,8 +98,8 @@ const priceSymbol = r.price_tier ? '$'.repeat(r.price_tier) : '';
       135deg,
       var(--paper) 0,
       var(--paper) 12px,
-      rgba(26, 40, 32, 0.04) 12px,
-      rgba(26, 40, 32, 0.04) 24px
+      rgba(17, 17, 17, 0.04) 12px,
+      rgba(17, 17, 17, 0.04) 24px
     );
   }
   .scrim {
@@ -137,7 +137,7 @@ const priceSymbol = r.price_tier ? '$'.repeat(r.price_tier) : '';
     right: 12px;
     z-index: 2;
   }
-  /* Wrap the rating in a translucent dark chip so 7+ (terracotta number) and
+  /* Wrap the rating in a translucent dark chip so 7+ (ink number) and
      <7 (ink number) tiers always have contrast against arbitrary photo content.
      The 9+ tier is itself a filled pill — the :has() rule below removes the
      chip backing in that case to avoid a double-pill look. */
@@ -191,7 +191,7 @@ const priceSymbol = r.price_tier ? '$'.repeat(r.price_tier) : '';
   .meta h3 {
     font-family: var(--serif);
     font-size: clamp(24px, 5vw, 36px);
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1.05;
     margin: 0;

@@ -624,14 +624,14 @@ const filterCount =
 
   /* Filters button — the single entry point to the panel. Inherits .pill so it
      lines up with the Sort pill; the badge shows how many filters are on, and
-     the whole button flips to terracotta once any are. */
+     the whole button flips to ink once any are. */
   .filters-btn {
     padding: 0.5rem 0.9rem;
     font-weight: 600;
   }
   .filters-btn.on {
-    border-color: var(--terracotta);
-    color: var(--terracotta);
+    border-color: var(--ink);
+    color: var(--ink);
   }
   .filters-count {
     display: inline-flex;
@@ -641,8 +641,8 @@ const filterCount =
     height: 20px;
     padding: 0 0.35rem;
     border-radius: 999px;
-    background: var(--terracotta);
-    color: #fff;
+    background: var(--mustard);
+    color: var(--ink);
     font-size: 0.75rem;
     font-weight: 700;
     line-height: 1;
@@ -668,7 +668,7 @@ const filterCount =
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: rgba(26, 40, 32, 0.06);
+    background: rgba(17, 17, 17, 0.06);
     color: var(--ink);
   }
   .pill.on .caret {
@@ -686,7 +686,7 @@ const filterCount =
     background: var(--bg);
     border: 1px solid var(--rule);
     border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(26, 40, 32, 0.12);
+    box-shadow: 0 12px 32px rgba(17, 17, 17, 0.12);
     min-width: 240px;
     max-height: 360px;
     overflow-y: auto;
@@ -807,9 +807,9 @@ const filterCount =
   }
   .vibe-chip:hover, .price-chip:hover { border-color: var(--rule-strong); }
   .vibe-chip.on {
-    background: var(--terracotta);
-    color: var(--bg);
-    border-color: var(--terracotta);
+    background: var(--mustard);
+    color: var(--ink);
+    border-color: var(--mustard);
   }
   .price-chip .symbol {
     font-weight: 700;
@@ -831,7 +831,7 @@ const filterCount =
   /* Active chips row — only ever populated when 2+ cuisines OR 2+ locations
      are selected (the multi-select pills can't fit them all in their label).
      Tone matches the rest of the site's editorial palette: paper background,
-     soft rule, small italic-serif "Applied" label in forest.
+     soft rule, small "Applied" label.
      Selectors use :global() because the client filter engine in /all.astro
      rebuilds this row via innerHTML and the freshly-injected chips don't
      get Astro's scoped class hash. Keeping the rules global ensures the
@@ -848,12 +848,11 @@ const filterCount =
   }
   :global(.filter-bar .active-row .row-label.applied) {
     font-family: var(--serif);
-    font-style: italic;
     font-size: 0.875rem;
     color: var(--forest-soft, var(--muted));
     letter-spacing: 0;
     text-transform: none;
-    font-weight: 500;
+    font-weight: 700;
     margin-right: 0.15rem;
   }
   /* Match the mobile mfs-applied-chip look: solid ink border, filled ink
@@ -891,9 +890,9 @@ const filterCount =
     line-height: 1;
     transition: background 0.15s;
   }
-  :global(.filter-bar .active-chip:hover .x) { background: var(--terracotta); }
+  :global(.filter-bar .active-chip:hover .x) { background: var(--cobalt); }
   :global(.filter-bar .clear-all) {
-    color: var(--terracotta);
+    color: var(--cobalt);
     font-family: var(--sans);
     font-size: 0.8125rem;
     font-weight: 500;
@@ -903,7 +902,7 @@ const filterCount =
     border-bottom: 1px solid transparent;
     transition: border-color 0.15s;
   }
-  :global(.filter-bar .clear-all:hover) { border-bottom-color: var(--terracotta); }
+  :global(.filter-bar .clear-all:hover) { border-bottom-color: var(--ink); }
 
   .apply-fallback {
     margin-top: 0.75rem;
